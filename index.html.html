@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tulip Enterprises — Learning that builds careers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --petal:#E8746A;        /* tulip red-coral */
+    --petal-deep:#C8504A;   /* deeper coral */
+    --stem:#3E6B5A;         /* leaf green */
+    --stem-deep:#2C4D40;
+    --cream:#FBF6EF;        /* warm paper */
+    --cream-2:#F4EADD;
+    --ink:#2A2420;          /* warm near-black */
+    --ink-soft:#5C544C;
+    --gold:#E9B949;         /* pollen accent */
+    --line:#E3D6C5;
+    --white:#fff;
+    --shadow:0 12px 40px -18px rgba(42,36,32,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--petal-deep);
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,246,239,.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Fraunces',serif;font-weight:600;font-size:1.32rem}
+  .logo svg{width:30px;height:30px;flex:none}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{font-size:.94rem;font-weight:500;color:var(--ink-soft);transition:color .2s}
+  .navlinks a:hover{color:var(--petal-deep)}
+  .nav-cta{
+    background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:40px;
+    font-size:.9rem;font-weight:600;transition:background .25s,transform .2s;
+  }
+  .nav-cta:hover{background:var(--petal-deep);transform:translateY(-1px);color:#fff}
+  .burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;padding:84px 0 96px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,5.3vw,4.3rem);font-weight:600}
+  .hero h1 em{font-style:italic;color:var(--petal-deep)}
+  .hero p.lead{font-size:1.16rem;color:var(--ink-soft);margin:22px 0 32px;max-width:30em}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:40px;
+    font-weight:600;font-size:.98rem;cursor:pointer;border:0;transition:transform .2s,background .25s,box-shadow .25s;
+  }
+  .btn-primary{background:var(--petal);color:#fff;box-shadow:0 10px 24px -10px var(--petal)}
+  .btn-primary:hover{background:var(--petal-deep);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:34px;margin-top:46px}
+  .hero-stats .s b{font-family:'Fraunces',serif;font-size:1.9rem;display:block;color:var(--stem-deep)}
+  .hero-stats .s span{font-size:.84rem;color:var(--ink-soft)}
+
+  /* tulip illustration card */
+  .hero-art{
+    position:relative;background:linear-gradient(160deg,var(--cream-2),#fff);
+    border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:var(--shadow);
+  }
+  .hero-art .badge{
+    display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    border-radius:30px;padding:7px 15px;font-size:.82rem;font-weight:600;color:var(--stem-deep);margin-bottom:18px;
+  }
+  .hero-art .badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+  .tulip-row{display:flex;justify-content:center;gap:6px;margin:8px 0 20px}
+  .mini-list{display:flex;flex-direction:column;gap:11px}
+  .mini-list .row{display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:500}
+  .mini-list .row .dot{width:30px;height:30px;border-radius:9px;background:var(--cream);display:grid;place-items:center;flex:none;color:var(--petal-deep)}
+  .mini-list .row .dot svg{width:16px;height:16px}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:84px 0}
+  .sec-head{max-width:34em;margin-bottom:46px}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-top:12px}
+  .sec-head p{color:var(--ink-soft);margin-top:14px;font-size:1.05rem}
+
+  /* ---------- WHY / FEATURES ---------- */
+  .why{background:var(--stem-deep);color:var(--cream)}
+  .why .eyebrow{color:var(--gold)}
+  .why .sec-head p{color:#cfdcd4}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .feat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px}
+  .feat .ic{width:46px;height:46px;border-radius:12px;background:var(--petal);display:grid;place-items:center;margin-bottom:16px}
+  .feat .ic svg{width:22px;height:22px;color:#fff}
+  .feat h3{font-size:1.22rem;color:#fff;margin-bottom:8px}
+  .feat p{font-size:.94rem;color:#cfdcd4}
+
+  /* ---------- CATALOG ---------- */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .chip{
+    border:1.5px solid var(--line);background:#fff;border-radius:30px;padding:9px 18px;
+    font-size:.88rem;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:all .2s;
+  }
+  .chip:hover{border-color:var(--petal)}
+  .chip.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .card .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:20px;margin-bottom:16px}
+  .tag.pro{background:#FBE6E3;color:var(--petal-deep)}
+  .tag.aca{background:#E2EFE8;color:var(--stem-deep)}
+  .card h3{font-size:1.28rem;margin-bottom:8px}
+  .card p{font-size:.93rem;color:var(--ink-soft);flex:1}
+  .card .meta{display:flex;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-soft)}
+  .card .meta b{color:var(--ink);font-weight:600}
+  .card .enquire{margin-top:18px;font-weight:600;font-size:.9rem;color:var(--petal-deep);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .card .enquire:hover{gap:10px}
+
+  /* ---------- PROCESS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+  .step{position:relative;padding-top:18px}
+  .step .num{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--petal);font-weight:600;line-height:1}
+  .step h3{font-size:1.12rem;margin:10px 0 6px}
+  .step p{font-size:.92rem;color:var(--ink-soft)}
+
+  /* ---------- ENQUIRY ---------- */
+  .enq{background:var(--cream-2)}
+  .enq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+  .enq-info h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:12px 0 16px}
+  .enq-info p{color:var(--ink-soft);margin-bottom:26px}
+  .contact-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .contact-row .ic{width:42px;height:42px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--petal-deep)}
+  .contact-row .ic svg{width:19px;height:19px}
+  .contact-row b{display:block;font-size:.96rem}
+  .contact-row span{font-size:.86rem;color:var(--ink-soft)}
+  form.card-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:var(--shadow)}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:7px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;
+    font-family:inherit;font-size:.95rem;background:var(--cream);color:var(--ink);transition:border .2s,box-shadow .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--petal);box-shadow:0 0 0 3px rgba(232,116,106,.15);
+  }
+  .field textarea{resize:vertical;min-height:96px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form .btn-primary{width:100%;justify-content:center;margin-top:6px}
+  .form-note{font-size:.82rem;color:var(--ink-soft);text-align:center;margin-top:14px}
+  .ok-msg{display:none;background:#E2EFE8;border:1px solid var(--stem);color:var(--stem-deep);padding:16px;border-radius:12px;font-size:.94rem;font-weight:500;margin-top:6px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:var(--cream-2);padding:60px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  footer .logo{color:#fff;margin-bottom:14px}
+  footer p.about{font-size:.92rem;color:#b8ada0;max-width:26em}
+  footer h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  footer ul a{font-size:.92rem;color:#cabfb2;transition:color .2s}
+  footer ul a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem;color:#9c9186}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .feat-grid,.cards{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .enq-grid{grid-template-columns:1fr;gap:34px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:620px){
+    .navlinks{
+      display:none;position:absolute;top:74px;left:0;right:0;background:var(--cream);
+      flex-direction:column;padding:20px 28px;gap:18px;border-bottom:1px solid var(--line);
+    }
+    .navlinks.open{display:flex}
+    .burger{display:flex}
+    .feat-grid,.cards,.steps,.two,.foot-grid{grid-template-columns:1fr}
+    .hero-stats{flex-wrap:wrap;gap:24px}
+    section{padding:60px 0}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" aria-label="Tulip Enterprises home">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M16 30V17" stroke="#3E6B5A" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M16 22c-4 0-7-2-8-5 3-1 6 0 8 3 2-3 5-4 8-3-1 3-4 5-8 5Z" fill="#3E6B5A"/>
+        <path d="M16 17c-3 0-5-3-5-6 0-2 2-4 5-6 3 2 5 4 5 6 0 3-2 6-5 6Z" fill="#E8746A"/>
+        <path d="M16 5v12" stroke="#C8504A" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+      </svg>
+      Tulip Enterprises
+    </a>
+    <nav class="navlinks" id="menu">
+      <a href="#why">Why us</a>
+      <a href="#courses">Courses</a>
+      <a href="#how">How it works</a>
+      <a href="#enquiry" class="nav-cta">Enquire now</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Academic coaching &amp; professional training</span>
+      <h1>Where careers and <em>curiosity</em> grow.</h1>
+      <p class="lead">Tulip Enterprises trains students and working professionals alike — from school foundations to industry-ready engineering and software skills. One place, every stage of learning.</p>
+      <div class="hero-ctas">
+        <a href="#courses" class="btn btn-primary">Browse courses
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#enquiry" class="btn btn-ghost">Talk to us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="s"><b>6+</b><span>Programs offered</span></div>
+        <div class="s"><b>8–10</b><span>School classes coached</span></div>
+        <div class="s"><b>2</b><span>Engineering tracks</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <span class="badge"><i></i> Now enrolling</span>
+      <div class="tulip-row" aria-hidden="true">
+        <svg width="34" height="50" viewBox="0 0 34 50" fill="none"><path d="M17 50V26" stroke="#3E6B5A" stroke-width="2.4" stroke-linecap="round"/><path d="M17 34c-6 0-10-3-12-7 4-2 9-1 12 4 3-5 8-6 12-4-2 4-6 7-12 7Z" fill="#3E6B5A"/><path d="M17 26c-5 0-8-5-8-10 0-3 3-6 8-9 5 3 8 6 8 9 0 5-3 10-8 10Z" fill="#E8746A"/></svg>
+        <svg width="34" height="50" viewBox="0 0 34 50" fill="none"><path d="M17 50V26" stroke="#3E6B5A" stroke-width="2.4" stroke-linecap="round"/><path d="M17 34c-6 0-10-3-12-7 4-2 9-1 12 4 3-5 8-6 12-4-2 4-6 7-12 7Z" fill="#3E6B5A"/><path d="M17 26c-5 0-8-5-8-10 0-3 3-6 8-9 5 3 8 6 8 9 0 5-3 10-8 10Z" fill="#E9B949"/></svg>
+        <svg width="34" height="50" viewBox="0 0 34 50" fill="none"><path d="M17 50V26" stroke="#3E6B5A" stroke-width="2.4" stroke-linecap="round"/><path d="M17 34c-6 0-10-3-12-7 4-2 9-1 12 4 3-5 8-6 12-4-2 4-6 7-12 7Z" fill="#3E6B5A"/><path d="M17 26c-5 0-8-5-8-10 0-3 3-6 8-9 5 3 8 6 8 9 0 5-3 10-8 10Z" fill="#C8504A"/></svg>
+      </div>
+      <div class="mini-list">
+        <div class="row"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 12h16M20 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span> MS Office &amp; digital skills</div>
+        <div class="row"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M6 21V9l6-4 6 4v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Civil &amp; Mechanical training</div>
+        <div class="row"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8l10 5 10-5-10-5ZM6 11v5c0 1 3 3 6 3s6-2 6-3v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Class 8–10 &amp; exam foundations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why Tulip Enterprises</span>
+      <h2>Two kinds of learners. One standard of teaching.</h2>
+      <p>We bridge classroom fundamentals and real workplace skills — so a Class 9 student and a site engineer can both walk in and find a program built for them.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14c4 0 7-3 7-7s-3-5-7-5-7 2-7 5 3 7 7 7Z" stroke="#fff" stroke-width="2"/><path d="M12 14v8M8 22h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Industry-ready training</h3>
+        <p>Civil and Mechanical programs taught around the tools and workflows employers actually use — not just theory.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3z" stroke="#fff" stroke-width="2"/><path d="M3 9h18M8 13h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Strong school foundations</h3>
+        <p>Focused coaching for Classes 8 to 10 and groundwork for competitive exams, with small batches and steady mentoring.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Practical, hands-on pace</h3>
+        <p>Every program mixes guided practice with projects, so learners leave able to do the work, not just describe it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Course catalog</span>
+      <h2>Find the right program for you.</h2>
+      <p>Filter by what you're looking for — professional upskilling or academic coaching.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="all">All courses</button>
+      <button class="chip" data-filter="pro">Professional</button>
+      <button class="chip" data-filter="aca">Academic</button>
+    </div>
+
+    <div class="cards" id="cards">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From enquiry to your first class.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Send an enquiry</h3><p>Tell us the course you're interested in and a little about yourself.</p></div>
+      <div class="step"><div class="num">2</div><h3>Free counselling</h3><p>We talk through your goals and recommend the right track and batch.</p></div>
+      <div class="step"><div class="num">3</div><h3>Pick your schedule</h3><p>Choose a batch timing that fits your studies or work hours.</p></div>
+      <div class="step"><div class="num">4</div><h3>Start learning</h3><p>Begin with hands-on sessions and ongoing mentoring from day one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section class="enq" id="enquiry">
+  <div class="wrap enq-grid">
+    <div class="enq-info">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Enquire about any course.</h2>
+      <p>Fill in the form and our team will get back to you with batch details, fees and a free counselling slot.</p>
+      <div class="contact-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2"/><path d="m4 6 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div><b>Email</b><span>tulipenterprises22@gmail.com</span></div>
+      </div>
+      <div class="contact-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2A16 16 0 0 1 3 6c0-1 1-2 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <div><b>Phone</b><span>+91 72619 66691/99609 60206</span></div>
+      </div>
+      <div class="contact-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg></span>
+        <div><b>Location</b><span>Pune, Maharashtra</span></div>
+      </div>
+      <div class="contact-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg></span>
+        <div><b>Location Head Office</b><span> Nashik, Maharashtra</span></div>
+      </div>
+    </div>
+
+    <form class="card-form" id="enqForm" novalidate>
+      <div class="two">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="course">Course of interest</label>
+        <select id="course" name="course" required>
+          <option value="" disabled selected>Select a course</option>
+          <optgroup label="Professional">
+            <option>MS Office &amp; Office Productivity</option>
+            <option>Civil Engineering Professional Training</option>
+            <option>Mechanical Engineering Professional Training</option>
+            <option>Digital Marketing</option>
+          </optgroup>
+          <optgroup label="Academic">
+            <option>Classes 8–10 Coaching</option>
+            <option>Foundation for Competitive Exams</option>
+          </optgroup>
+          <option>Not sure yet — need guidance</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="msg">Message <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label>
+        <textarea id="msg" name="msg" placeholder="Anything you'd like us to know?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send enquiry</button>
+      <p class="form-note">We'll never share your details. Counselling is free.</p>
+      <div class="ok-msg" id="okMsg">Thanks! Your enquiry has been recorded. We'll reach out to you shortly.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="font-size:1.3rem">
+          <svg viewBox="0 0 32 32" fill="none" width="28" height="28" aria-hidden="true">
+            <path d="M16 30V17" stroke="#E2EFE8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 22c-4 0-7-2-8-5 3-1 6 0 8 3 2-3 5-4 8-3-1 3-4 5-8 5Z" fill="#3E6B5A"/>
+            <path d="M16 17c-3 0-5-3-5-6 0-2 2-4 5-6 3 2 5 4 5 6 0 3-2 6-5 6Z" fill="#E8746A"/>
+          </svg>
+          Tulip Enterprises
+        </div>
+        <p class="about">A learning partner for students and professionals — academic coaching, engineering training and career-focused skill courses, all under one roof.</p>
+      </div>
+      <div>
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="#courses">MS Office</a></li>
+          <li><a href="#courses">Civil training</a></li>
+          <li><a href="#courses">Mechanical training</a></li>
+          <li><a href="#courses">Digital marketing</a></li>
+          <li><a href="#courses">Classes 8–10 &amp; foundation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">Why us</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#enquiry">Enquire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Tulip Enterprises. All rights reserved.</span>
+      <span>Pune, Maharashtra · India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- course data ----
+  const COURSES = [
+    {cat:'pro', tag:'Professional', name:'MS Office', desc:'Word, Excel and PowerPoint for the workplace — from formulas and formatting to confident, polished documents.', mode:'Online / Classroom', level:'Beginner–Intermediate'},
+    {cat:'pro', tag:'Professional', name:'Civil Engineering Training', desc:'Industry-oriented training for civil professionals and graduates — estimation, drawings and site-ready workflows.', mode:'Classroom', level:'Professional'},
+    {cat:'pro', tag:'Professional', name:'Mechanical Engineering Training', desc:'Skill-building for mechanical professionals — design, drafting and practical engineering fundamentals.', mode:'Classroom', level:'Professional'},
+    {cat:'pro', tag:'Professional', name:'Digital Marketing', desc:'SEO, social media, ads and content — a hands-on path into one of today\'s fastest-growing career fields.', mode:'Online / Classroom', level:'Beginner–Advanced'},
+    {cat:'aca', tag:'Academic', name:'Classes 8–10 Coaching', desc:'Subject coaching for school students with small batches, regular tests and personal attention.', mode:'Classroom', level:'Class 8–10'},
+    {cat:'aca', tag:'Academic', name:'Competitive Exam Foundation', desc:'Early groundwork that builds the concepts and habits students need for competitive examinations.', mode:'Classroom', level:'Foundation'},
+  ];
+
+  const cardsEl = document.getElementById('cards');
+  function render(filter){
+    cardsEl.innerHTML = COURSES
+      .filter(c => filter==='all' || c.cat===filter)
+      .map(c => `
+        <article class="card">
+          <span class="tag ${c.cat}">${c.tag}</span>
+          <h3>${c.name}</h3>
+          <p>${c.desc}</p>
+          <div class="meta"><span>Mode<br><b>${c.mode}</b></span><span>Level<br><b>${c.level}</b></span></div>
+          <a class="enquire" data-course="${c.name}">Enquire about this →</a>
+        </article>`).join('');
+  }
+  render('all');
+
+  // ---- filters ----
+  document.getElementById('filters').addEventListener('click', e=>{
+    if(!e.target.classList.contains('chip')) return;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active');
+    render(e.target.dataset.filter);
+  });
+
+  // ---- card "enquire" prefills the form ----
+  cardsEl.addEventListener('click', e=>{
+    const a = e.target.closest('.enquire');
+    if(!a) return;
+    const sel = document.getElementById('course');
+    [...sel.options].forEach(o=>{ if(o.text===a.dataset.course) o.selected=true; });
+    document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});
+  });
+
+  // ---- mobile menu ----
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', ()=> menu.classList.toggle('open'));
+  menu.addEventListener('click', e=>{ if(e.target.tagName==='A') menu.classList.remove('open'); });
+
+  // ---- form submit ----
+  document.getElementById('enqForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!this.checkValidity()){ this.reportValidity(); return; }
+    document.getElementById('okMsg').style.display='block';
+    this.querySelector('button[type=submit]').textContent='Enquiry sent ✓';
+    setTimeout(()=>{ this.reset(); }, 400);
+  });
+</script>
+</body>
+</html>
